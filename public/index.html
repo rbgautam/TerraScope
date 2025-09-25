@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGV Rover Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 UGV Tank Rover Control</h1>
+        </header>
+
+        <div class="control-panel">
+            <!-- IP Address Configuration -->
+            <div class="ip-section">
+                <h3>Rover Connection</h3>
+                <div class="ip-input-group">
+                    <label for="rover-ip">Rover IP Address:</label>
+                    <input type="text" id="rover-ip" placeholder="192.168.4.1" value="192.168.4.1">
+                    <button id="update-ip-btn">Update IP</button>
+                </div>
+                <div class="connection-status">
+                    <span id="status-indicator">●</span>
+                    <span id="status-text">Disconnected</span>
+                </div>
+            </div>
+
+            <!-- Speed Control -->
+            <div class="speed-section">
+                <h3>Speed Control</h3>
+                <div class="speed-buttons">
+                    <button class="speed-btn" data-speed="slow">SLOW</button>
+                    <button class="speed-btn active" data-speed="medium">MEDIUM</button>
+                    <button class="speed-btn" data-speed="fast">FAST</button>
+                </div>
+            </div>
+
+            <!-- Movement Controls -->
+            <div class="movement-section">
+                <h3>Movement Controls</h3>
+                <div class="control-grid">
+                    <div class="control-row">
+                        <button class="control-btn" id="forward-btn">
+                            <span class="arrow">↑</span>
+                            <span class="label">FORWARD</span>
+                        </button>
+                    </div>
+                    <div class="control-row">
+                        <button class="control-btn" id="left-btn">
+                            <span class="arrow">←</span>
+                            <span class="label">LEFT</span>
+                        </button>
+                        <button class="control-btn stop-btn" id="stop-btn">
+                            <span class="label">STOP</span>
+                        </button>
+                        <button class="control-btn" id="right-btn">
+                            <span class="arrow">→</span>
+                            <span class="label">RIGHT</span>
+                        </button>
+                    </div>
+                    <div class="control-row">
+                        <button class="control-btn" id="backward-btn">
+                            <span class="arrow">↓</span>
+                            <span class="label">BACKWARD</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Command Console -->
+            <div class="console-section">
+                <h3>Command Console</h3>
+                <div class="console">
+                    <div id="console-output">Console ready...</div>
+                </div>
+                <div class="custom-command">
+                    <input type="text" id="custom-json" placeholder='{"T":1,"L":100,"R":100}'>
+                    <button id="send-custom-btn">Send Custom Command</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
